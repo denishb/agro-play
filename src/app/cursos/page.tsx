@@ -1,0 +1,13 @@
+import Link from 'next/link';
+import { BookOpen, Sprout } from 'lucide-react';
+import Header from '@/components/Header';
+import { getDb } from '@/lib/db';
+
+export const dynamic = 'force-dynamic';
+
+export default async function Cursos() {
+  const { rows: courses } = await getDb().query<{ id: string; title: string; description: string; category: string; cover_url: string | null }>(
+    'select id, title, description, category, cover_url from public.courses where published = true order by created_at desc',
+  );
+  return <><Header/><main className="catalog-page"><div className="catalog-heading"><span className="eyebrow">CATÁLOGO AGROCAPACITA</span><h1>Conhecimento para transformar o campo.</h1><p>Explore cursos e desenvolva habilidades em tecnologia aplicada ao agronegócio.</p></div>{courses.length ? <div className="course-grid">{courses.map(c=><article className="course-card" key={c.id}><div className="course-cover">{c.cover_url ? <img src={c.cover_url} alt=""/> : <Sprout size={38}/>}<span>{c.category || 'Tecnologia no Agro'}</span></div><div className="course-body"><h3>{c.title}</h3><p>{c.description}</p><Link className="text-link" href="/login">Entrar para estudar →</Link></div></article>)}</div> : <div className="empty-state"><BookOpen size={32}/><b>Nenhum curso publicado ainda.</b><p>Volte em breve para conferir as novidades.</p></div>}</main></>;
+}
