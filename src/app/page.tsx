@@ -138,11 +138,10 @@ export default async function Home() {
           {courses.length ? (
             <div className="home-course-grid">
               {courses.map((course, index) => {
-                const cover = getCourseCover(course.title);
                 return (
                   <article className="home-course-card" key={course.id}>
                     <div className={`home-course-cover course-cover-${index + 1}`}>
-                      <img src={course.cover_url || cover} alt="" />
+                      <img src={getCourseCover(course.title, course.cover_url)} alt="" />
                       <span>{course.category || 'Tecnologia no Agro'}</span>
                     </div>
                     <div className="home-course-body">

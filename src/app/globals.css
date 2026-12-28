@@ -812,3 +812,13 @@ body{
     grid-template-columns:1fr;
   }
 }
+
+.course-cover{
+  height:auto;
+  aspect-ratio:16/9;
+}
+
+.course-cover img{
+  object-fit:contain;
+  object-position:center;
+}

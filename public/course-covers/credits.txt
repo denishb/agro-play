@@ -3,6 +3,9 @@ Créditos das imagens dos cursos
 precision-agriculture.jpg
 - Imagem fornecida pelo usuário para o curso Agricultura de Precisão.
 
+precision-agriculture.png
+- Imagem fornecida pelo usuário para o curso Agricultura de Precisão.
+
 agriculture-4.jpg
 - Imagem fornecida pelo usuário para o curso Tecnologia no Agro: primeiros passos.
 
@@ -16,6 +19,9 @@ gps-agriculture.jpg
 - Flickr, CC BY 2.0
 - https://www.flickr.com/photos/unitedsoybean/9620933711/
 
+gps-agriculture.png
+- Imagem fornecida pelo usuário para o curso GPS agrícola e georreferenciamento.
+
 drone-agriculture.jpg
 - Imagem fornecida pelo usuário para o curso Introdução aos drones agrícolas.
 
@@ -23,6 +29,9 @@ drone-agriculture.jpg
 - Shreesha Sharma
 - Wikimedia Commons, CC BY-SA 4.0
 - https://commons.wikimedia.org/wiki/File:Agriculture_drone_new_technology.jpg
+
+drone-agriculture.png
+- Imagem fornecida pelo usuário para o curso Introdução aos drones agrícolas.
 
 iot-sensors.jpg
 - "Ambient Backscatter Communication System"
@@ -32,6 +41,33 @@ iot-sensors.jpg
 
 informatics-agriculture.jpg
 - Imagem fornecida pelo usuário para o curso Informática Básica para o Agronegócio.
+
+informatics-agriculture.png
+- Imagem fornecida pelo usuário para o curso Informática Básica para o Agronegócio.
+
+technology-agro.png
+- Imagem fornecida pelo usuário para o curso Tecnologia no Agro: primeiros passos.
+
+iot-monitoring.png
+- Imagem fornecida pelo usuário para o curso Sensores, IoT e monitoramento do campo.
+
+drone-mapping.png
+- Imagem fornecida pelo usuário para o curso Drones: mapeamento e análise.
+
+spreadsheets-agro.png
+- Imagem fornecida pelo usuário para o curso Planilhas e dados para o agro.
+
+agricultural-data-analysis.png
+- Imagem fornecida pelo usuário para o curso Análise de dados agrícolas.
+
+gis-agro.png
+- Imagem fornecida pelo usuário para o curso SIG aplicado ao agronegócio.
+
+smart-machines.png
+- Imagem fornecida pelo usuário para o curso Automação e máquinas inteligentes.
+
+digital-farm-management.png
+- Imagem fornecida pelo usuário para o curso Gestão digital da propriedade rural.
 
 data-analysis.jpg
 - "Aquaculture iot water monitoring solution pentair eagle.io"
