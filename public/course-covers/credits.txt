@@ -1,0 +1,40 @@
+Créditos das imagens dos cursos
+
+precision-agriculture.jpg
+- Imagem fornecida pelo usuário para o curso Agricultura de Precisão.
+
+agriculture-4.jpg
+- Imagem fornecida pelo usuário para o curso Tecnologia no Agro: primeiros passos.
+
+- Imagem fornecida pelo usuário para o projeto AgroCapacita.
+
+gps-agriculture.jpg
+- Imagem fornecida pelo usuário para o curso GPS agrícola e georreferenciamento.
+
+- "GPS & Precision Ag in Cab"
+- United Soybean Board / Soybean Checkoff
+- Flickr, CC BY 2.0
+- https://www.flickr.com/photos/unitedsoybean/9620933711/
+
+drone-agriculture.jpg
+- Imagem fornecida pelo usuário para o curso Introdução aos drones agrícolas.
+
+- "Agriculture drone new technology"
+- Shreesha Sharma
+- Wikimedia Commons, CC BY-SA 4.0
+- https://commons.wikimedia.org/wiki/File:Agriculture_drone_new_technology.jpg
+
+iot-sensors.jpg
+- "Ambient Backscatter Communication System"
+- Ayakn
+- Wikimedia Commons, CC BY-SA 4.0
+- https://commons.wikimedia.org/wiki/File:Ambient_Backscatter_Communication_System.png
+
+informatics-agriculture.jpg
+- Imagem fornecida pelo usuário para o curso Informática Básica para o Agronegócio.
+
+data-analysis.jpg
+- "Aquaculture iot water monitoring solution pentair eagle.io"
+- Stephane Malhomme
+- Wikimedia Commons, CC BY-SA 4.0
+- https://commons.wikimedia.org/wiki/File:Aquaculture_iot_water_monitoring_solution_pentair_eagle.io.jpg

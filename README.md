@@ -10,8 +10,10 @@ Aplicação Next.js com PostgreSQL acessado diretamente pelo servidor. O login n
 ## 1. Configurar banco e servidor
 1. No Supabase, abra **SQL Editor** e execute primeiro `supabase/migrations/0001_agrocapacita_schema.sql`, caso ainda não tenha aplicado.
 2. Execute depois **todo** o conteúdo de `supabase/migrations/0002_application_auth.sql`. Essa migração cria as tabelas de sessão, adapta os perfis existentes e preserva os IDs.
-3. Copie `.env.example` para `.env.local`.
-4. Preencha `DATABASE_URL` com a URI **Session Pooler** do painel **Connect** (use SSL). O host direto `db.<projeto>.supabase.co` pode exigir IPv6; em redes sem suporte, use o pooler. Não exponha essa URI no navegador nem em variável `NEXT_PUBLIC_*`.
+3. Para carregar o catálogo inicial com 12 cursos e materiais completos, execute `supabase/migrations/0003_agro_catalog_seed.sql`. A migração é idempotente e não duplica cursos ou aulas já cadastrados.
+4. Execute `supabase/migrations/0004_lesson_content_and_quizzes.sql` para ampliar os materiais escritos e criar os quizzes de 5 questões dos cursos iniciantes, intermediários e avançados.
+5. Copie `.env.example` para `.env.local`.
+6. Preencha `DATABASE_URL` com a URI **Session Pooler** do painel **Connect** (use SSL). O host direto `db.<projeto>.supabase.co` pode exigir IPv6; em redes sem suporte, use o pooler. Não exponha essa URI no navegador nem em variável `NEXT_PUBLIC_*`.
 
 O cadastro cria a conta diretamente no banco e não envia confirmação de e-mail. Para alterar a senha, o usuário precisa estar logado e confirmar a senha atual. Se esquecer a senha, deve solicitar ajuda ao administrador; não há recuperação automática por e-mail.
 
