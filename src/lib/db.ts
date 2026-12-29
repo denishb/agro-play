@@ -9,9 +9,13 @@ export function getDb() {
 
   if (!globalForPostgres.agroCapacitaPool) {
     const isSupabase = /(?:supabase\.com|supabase\.co)/i.test(connectionString);
+    const normalizedConnectionString = connectionString
+      .replace(/([?&])sslmode=[^&]*(&?)/i, '$1')
+      .replace(/\?&/, '?')
+      .replace(/[?&]$/, '');
 
     globalForPostgres.agroCapacitaPool = new Pool({
-      connectionString,
+      connectionString: normalizedConnectionString,
       max: 5,
       ssl: isSupabase || connectionString.includes('sslmode=require')
         ? { rejectUnauthorized: false }

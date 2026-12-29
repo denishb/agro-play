@@ -18,7 +18,7 @@ Aplicação Next.js com PostgreSQL acessado diretamente pelo servidor. O login n
 ## Implantação na Vercel
 
 1. Em **Project Settings > Environment Variables**, adicione `DATABASE_URL`.
-2. Use a URI do **Session Pooler** do Supabase e mantenha `?sslmode=require` no final.
+2. Use a URI do **Session Pooler** do Supabase. O projeto ativa SSL automaticamente para o host do Supabase.
 3. Selecione os ambientes **Production**, **Preview** e **Development**.
 4. Execute o deploy novamente com **Redeploy** depois de salvar a variável.
 
