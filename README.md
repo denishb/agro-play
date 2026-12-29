@@ -15,6 +15,13 @@ Aplicação Next.js com PostgreSQL acessado diretamente pelo servidor. O login n
 5. Copie `.env.example` para `.env.local`.
 6. Preencha `DATABASE_URL` com a URI **Session Pooler** do painel **Connect** (use SSL). O host direto `db.<projeto>.supabase.co` pode exigir IPv6; em redes sem suporte, use o pooler. Não exponha essa URI no navegador nem em variável `NEXT_PUBLIC_*`.
 
+## Implantação na Vercel
+
+1. Em **Project Settings > Environment Variables**, adicione `DATABASE_URL`.
+2. Use a URI do **Session Pooler** do Supabase e mantenha `?sslmode=require` no final.
+3. Selecione os ambientes **Production**, **Preview** e **Development**.
+4. Execute o deploy novamente com **Redeploy** depois de salvar a variável.
+
 O cadastro cria a conta diretamente no banco e não envia confirmação de e-mail. Para alterar a senha, o usuário precisa estar logado e confirmar a senha atual. Se esquecer a senha, deve solicitar ajuda ao administrador; não há recuperação automática por e-mail.
 
 ## 2. Executar
