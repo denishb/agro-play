@@ -35,37 +35,47 @@ const reasons = [
 ];
 
 export default async function Home() {
-  const [{ rows: courses }, { rows: statsRows }, user] = await Promise.all([
-    getDb().query<{ id: string; title: string; description: string; category: string; cover_url: string | null; lesson_count: number }>(
-      `select c.id, c.title, c.description, c.category, c.cover_url,
-              count(l.id)::int as lesson_count
-         from public.courses c
-         left join public.lessons l on l.course_id = c.id
-        where c.published = true
-        group by c.id
-        order by c.created_at asc
-        limit 5`,
-    ),
-    getDb().query<{ enrolled_students: number; available_courses: number; video_lessons: number }>(
-      `select
-         (select count(distinct e.user_id)::int
-            from public.enrollments e) as enrolled_students,
-         (select count(*)::int
-            from public.courses c
-           where c.published = true) as available_courses,
-         (select count(*)::int
-            from public.lessons l
-            join public.courses c on c.id = l.course_id
-           where c.published = true
-             and nullif(btrim(l.video_url), '') is not null) as video_lessons`,
-    ),
-    getCurrentUser(),
-  ]);
-  const platformStats = statsRows[0] ?? {
+  let courses: Array<{ id: string; title: string; description: string; category: string; cover_url: string | null; lesson_count: number }> = [];
+  let platformStats = {
     enrolled_students: 0,
     available_courses: 0,
     video_lessons: 0,
   };
+  let user: Awaited<ReturnType<typeof getCurrentUser>> = null;
+
+  try {
+    const [{ rows: courseRows }, { rows: statsRows }, currentUser] = await Promise.all([
+      getDb().query<{ id: string; title: string; description: string; category: string; cover_url: string | null; lesson_count: number }>(
+        `select c.id, c.title, c.description, c.category, c.cover_url,
+                count(l.id)::int as lesson_count
+           from public.courses c
+           left join public.lessons l on l.course_id = c.id
+          where c.published = true
+          group by c.id
+          order by c.created_at asc
+          limit 5`,
+      ),
+      getDb().query<{ enrolled_students: number; available_courses: number; video_lessons: number }>(
+        `select
+           (select count(distinct e.user_id)::int
+              from public.enrollments e) as enrolled_students,
+           (select count(*)::int
+              from public.courses c
+             where c.published = true) as available_courses,
+           (select count(*)::int
+              from public.lessons l
+              join public.courses c on c.id = l.course_id
+             where c.published = true
+               and nullif(btrim(l.video_url), '') is not null) as video_lessons`,
+      ),
+      getCurrentUser(),
+    ]);
+    courses = courseRows;
+    platformStats = statsRows[0] ?? platformStats;
+    user = currentUser;
+  } catch (error) {
+    console.error('Não foi possível carregar os dados da página inicial:', error);
+  }
   const stats = [
     {
       icon: Users,
