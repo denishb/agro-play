@@ -17,7 +17,10 @@ export default async function Cadastro({ searchParams }: { searchParams: Promise
       <section className="auth-aside">
         <Link className="brand brand-white" href="/">
           <span className="brand-mark"><Sprout /></span>
-          <span>Agro<span>Capacita</span></span>
+          <span className="brand-copy">
+            <span>Agro<span>Capacita</span></span>
+            <small>Tecnologia aplicada ao agro</small>
+          </span>
         </Link>
         <div>
           <span className="eyebrow eyebrow-light">APRENDA E EVOLUA</span>

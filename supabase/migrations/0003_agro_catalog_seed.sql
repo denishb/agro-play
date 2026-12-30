@@ -309,7 +309,7 @@ Proteja fórmulas importantes, faça cópia de segurança e evite células mescl
 PRÓXIMO PASSO
 Selecione uma rotina da propriedade e crie uma planilha com dados, fórmulas e um indicador principal.$$
       ,
-      'https://www.youtube.com/watch?v=LmNc80M1IbE',
+      'https://www.youtube.com/watch?v=I2taMQ3j6qo',
       0
     ),
     (

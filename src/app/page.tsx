@@ -229,7 +229,7 @@ export default async function Home() {
             <p>Cadastre-se gratuitamente e comece hoje sua jornada na AgroCapacita.</p>
           </div>
           {!user && (
-            <Link className="button button-light" href="/cadastro">
+            <Link className="button cta-create-account" href="/cadastro">
               Criar minha conta <ArrowRight size={18} />
             </Link>
           )}

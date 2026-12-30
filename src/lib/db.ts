@@ -8,17 +8,11 @@ export function getDb() {
   if (!connectionString) throw new Error('Configure DATABASE_URL com a conexão PostgreSQL privada.');
 
   if (!globalForPostgres.agroCapacitaPool) {
-    const isSupabase = /(?:supabase\.com|supabase\.co)/i.test(connectionString);
-    const normalizedConnectionString = connectionString
-      .replace(/([?&])sslmode=[^&]*(?:&|$)/i, '$1')
-      .replace(/[?&]$/, '');
-
     globalForPostgres.agroCapacitaPool = new Pool({
-      connectionString: normalizedConnectionString,
+      connectionString,
       max: 5,
-      ssl: isSupabase || connectionString.includes('sslmode=require')
-        ? { rejectUnauthorized: false }
-        : undefined,
+      ssl: false,
+      keepAlive: true,
       connectionTimeoutMillis: 10_000,
       idleTimeoutMillis: 30_000,
     });
