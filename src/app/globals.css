@@ -468,8 +468,12 @@ body{
 /* Home page visual aligned with the AgroCapacita reference */
 .topbar{
   height:64px;
+  position:sticky;
+  top:0;
+  z-index:1000;
   background:#08291d;
   border-bottom:1px solid rgba(198,242,74,.16);
+  box-shadow:0 8px 24px rgba(3,24,15,.12);
 }
 .topbar .brand-copy>span{
   color:#fff;
@@ -579,7 +583,7 @@ body{
   margin:0 auto;
   padding:25px 32px;
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(3,1fr);
   gap:22px;
   border:1px solid rgba(198,242,74,.15);
   border-radius:14px;
@@ -731,7 +735,7 @@ body{
   }
   .stats-section{
     width:calc(100% - 40px);
-    grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-columns:repeat(3,minmax(0,1fr));
   }
   .why-section{
     width:calc(100% - 40px);

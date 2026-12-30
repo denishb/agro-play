@@ -82,7 +82,6 @@ export default async function Home() {
       value: platformStats.video_lessons.toLocaleString('pt-BR'),
       label: 'Videoaulas',
     },
-    { icon: Award, value: '98%', label: 'Satisfação dos alunos' },
   ];
 
   return (
