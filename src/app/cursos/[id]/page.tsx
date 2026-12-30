@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 import { getCurrentUser } from '@/lib/auth';
 import { getDb } from '@/lib/db';
 import { enrollCourse } from '@/app/actions/enrollment';
+import { getEmergencyCourse } from '@/lib/public-catalog';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,16 +14,32 @@ type Lesson = { id: string; title: string; description: string; position: number
 
 export default async function CourseDetail({ params }: { params: Promise<{id:string}> }) {
   const {id} = await params;
-  const { rows: courseRows } = await getDb().query<Course>(
-    'select id, title, description, category, published from public.courses where id = $1 limit 1',
-    [id],
-  );
-  const course = courseRows[0];
+  let course: Course | undefined;
+  let lessons: Lesson[] = [];
+  try {
+    const { rows: courseRows } = await getDb().query<Course>(
+      'select id, title, description, category, published from public.courses where id = $1 limit 1',
+      [id],
+    );
+    course = courseRows[0];
+  } catch {
+    const emergencyCourse = getEmergencyCourse(id);
+    if (emergencyCourse) {
+      course = { ...emergencyCourse, published: true };
+    }
+  }
   if (!course || !course.published) notFound();
-  const { rows: lessons } = await getDb().query<Lesson>(
-    'select id, title, description, position from public.lessons where course_id = $1 order by position',
-    [id],
-  );
+  if (lessons.length === 0 && course.id === id) {
+    try {
+      const { rows } = await getDb().query<Lesson>(
+        'select id, title, description, position from public.lessons where course_id = $1 order by position',
+        [id],
+      );
+      lessons = rows;
+    } catch {
+      lessons = [];
+    }
+  }
   const user = await getCurrentUser();
   let enrolled = false;
   if (user) {

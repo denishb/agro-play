@@ -1,4 +1,4 @@
-type PublicCourse = {
+export type PublicCourse = {
   id: string;
   title: string;
   description: string;
@@ -12,7 +12,7 @@ type PublicCatalogResult = {
   videoLessons: number;
 };
 
-const emergencyCourses: Array<PublicCourse & { lesson_count: number }> = [
+export const emergencyCourses: Array<PublicCourse & { lesson_count: number }> = [
   { id: 'tecnologia-no-agro', title: 'Tecnologia no Agro: primeiros passos', description: 'Entenda a Agricultura 4.0, as tecnologias que estão transformando o campo e como escolher soluções com benefício econômico e operacional.', category: 'Iniciante', cover_url: null, lesson_count: 1 },
   { id: 'informatica-basica', title: 'Informática básica para o agronegócio', description: 'Desenvolva habilidades essenciais para usar computador, celular, internet, arquivos e planilhas com segurança no cotidiano rural.', category: 'Iniciante', cover_url: null, lesson_count: 1 },
   { id: 'gps-agricola', title: 'GPS agrícola e georreferenciamento', description: 'Aprenda os fundamentos de coordenadas, posicionamento, mapas e uso do GPS em máquinas, propriedades e atividades agrícolas.', category: 'Iniciante', cover_url: null, lesson_count: 1 },
@@ -26,6 +26,10 @@ const emergencyCourses: Array<PublicCourse & { lesson_count: number }> = [
   { id: 'automacao-maquinas', title: 'Automação e máquinas inteligentes', description: 'Compreenda piloto automático, controle de aplicação, telemetria e integração entre máquinas, sensores e sistemas agrícolas.', category: 'Avançado', cover_url: null, lesson_count: 1 },
   { id: 'gestao-digital', title: 'Gestão digital da propriedade rural', description: 'Integre dados produtivos, financeiros e operacionais em uma rotina de gestão baseada em indicadores e planejamento.', category: 'Avançado', cover_url: null, lesson_count: 1 },
 ];
+
+export function getEmergencyCourse(id: string) {
+  return emergencyCourses.find((course) => course.id === id) ?? null;
+}
 
 async function supabaseFetch(path: string) {
   const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
