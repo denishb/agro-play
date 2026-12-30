@@ -225,18 +225,6 @@ export default async function Home() {
           )}
         </section>
       </main>
-      <footer className="footer" id="contato">
-        <Link className="brand" href="/">
-          <span className="brand-mark">
-            <Sprout size={20} />
-          </span>
-          <span>
-            Agro<span>Capacita</span>
-          </span>
-        </Link>
-        <p>Capacitando o agro através da tecnologia.</p>
-        <small>© {new Date().getFullYear()} AgroCapacita. Todos os direitos reservados.</small>
-      </footer>
     </>
   );
 }
