@@ -10,8 +10,7 @@ export function getDb() {
   if (!globalForPostgres.agroCapacitaPool) {
     const isSupabase = /(?:supabase\.com|supabase\.co)/i.test(connectionString);
     const normalizedConnectionString = connectionString
-      .replace(/([?&])sslmode=[^&]*(&?)/i, '$1')
-      .replace(/\?&/, '?')
+      .replace(/([?&])sslmode=[^&]*(?:&|$)/i, '$1')
       .replace(/[?&]$/, '');
 
     globalForPostgres.agroCapacitaPool = new Pool({
