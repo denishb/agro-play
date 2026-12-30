@@ -17,6 +17,7 @@ import Header from '@/components/Header';
 import { getCurrentUser } from '@/lib/auth';
 import { getCourseCover } from '@/lib/course-cover';
 import { getDb } from '@/lib/db';
+import { getPublicCatalog } from '@/lib/public-catalog';
 
 export const dynamic = 'force-dynamic';
 
@@ -75,6 +76,15 @@ export default async function Home() {
     user = currentUser;
   } catch (error) {
     console.error('Não foi possível carregar os dados da página inicial:', error);
+    const publicCatalog = await getPublicCatalog();
+    if (publicCatalog) {
+      courses = publicCatalog.courses.slice(0, 5);
+      platformStats = {
+        enrolled_students: platformStats.enrolled_students,
+        available_courses: publicCatalog.availableCourses,
+        video_lessons: publicCatalog.videoLessons,
+      };
+    }
   }
   const stats = [
     {
