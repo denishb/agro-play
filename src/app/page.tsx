@@ -86,6 +86,17 @@ export default async function Home() {
       };
     }
   }
+  if (courses.length === 0) {
+    const publicCatalog = await getPublicCatalog();
+    if (publicCatalog) {
+      courses = publicCatalog.courses.slice(0, 5);
+      platformStats = {
+        enrolled_students: platformStats.enrolled_students,
+        available_courses: publicCatalog.availableCourses,
+        video_lessons: publicCatalog.videoLessons,
+      };
+    }
+  }
   const stats = [
     {
       icon: Users,
