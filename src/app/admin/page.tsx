@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { revalidatePath } from 'next/cache';
 import { requireAdmin } from '@/lib/auth';
 import { getDb } from '@/lib/db';
 
@@ -12,10 +13,15 @@ async function createCourse(formData: FormData) {
   const category = String(formData.get('category') || '').trim();
   if (!title) throw new Error('Informe o nome do curso.');
 
-  await getDb().query(
-    'insert into public.courses (title, description, category, created_by) values ($1, $2, $3, $4)',
+  const { rows } = await getDb().query<{ id: string }>(
+    `insert into public.courses (title, description, category, created_by)
+     values ($1, $2, $3, $4)
+     returning id`,
     [title, description, category || 'Tecnologia no Agro', user.id],
   );
+  if (!rows.length) throw new Error('Não foi possível cadastrar o curso.');
+
+  revalidatePath('/admin');
 }
 
 async function createLesson(formData: FormData) {
@@ -36,18 +42,34 @@ async function createLesson(formData: FormData) {
     [courseId, title, description, videoUrl],
   );
   if (!rows.length) throw new Error('Não foi possível cadastrar a aula.');
+
+  revalidatePath('/admin');
+  revalidatePath('/');
+  revalidatePath('/cursos');
+  revalidatePath(`/cursos/${courseId}`);
+  revalidatePath(`/aula/${rows[0].id}`);
 }
 
 async function togglePublished(formData: FormData) {
   'use server';
   await requireAdmin();
   const id = String(formData.get('course_id') || '');
-  const published = String(formData.get('published') || '') === 'true';
-  const { rows } = await getDb().query(
-    'update public.courses set published = $1 where id = $2 returning id',
-    [!published, id],
+  if (!id) throw new Error('Não foi possível identificar o curso.');
+
+  const { rows } = await getDb().query<{ id: string }>(
+    `update public.courses
+        set published = not published,
+            updated_at = now()
+      where id = $1
+     returning id`,
+    [id],
   );
   if (!rows.length) throw new Error('Não foi possível alterar a publicação do curso.');
+
+  revalidatePath('/admin');
+  revalidatePath('/');
+  revalidatePath('/cursos');
+  revalidatePath(`/cursos/${id}`);
 }
 
 export default async function Admin() {
@@ -106,7 +128,6 @@ export default async function Admin() {
             </div>
             <form action={togglePublished}>
               <input type="hidden" name="course_id" value={course.id} />
-              <input type="hidden" name="published" value={String(course.published)} />
               <button className="button button-outline">{course.published ? 'Despublicar' : 'Publicar'}</button>
             </form>
           </div>

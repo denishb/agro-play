@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { Sprout } from 'lucide-react';
+import { Menu, Sprout, X } from 'lucide-react';
 
 type HeaderProps = {
   studentArea?: boolean;
@@ -12,6 +12,7 @@ type HeaderProps = {
 export default function Header({ studentArea = false }: HeaderProps) {
   const pathname = usePathname();
   const [activeHref, setActiveHref] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const updateActiveHref = () => {
@@ -30,14 +31,21 @@ export default function Header({ studentArea = false }: HeaderProps) {
     };
   }, [pathname]);
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
   const isActive = (href: string) => {
     return activeHref === href;
   };
 
-  const selectNavigation = (href: string) => () => setActiveHref(href);
+  const selectNavigation = (href: string) => () => {
+    setActiveHref(href);
+    setMenuOpen(false);
+  };
 
   return (
-    <header className="topbar">
+    <header className="topbar agro-header">
       <Link className="brand" href="/">
         <span className="brand-mark"><Sprout size={23} /></span>
         <span className="brand-copy">
@@ -45,7 +53,17 @@ export default function Header({ studentArea = false }: HeaderProps) {
           <small>Tecnologia aplicada ao agro</small>
         </span>
       </Link>
-      <nav>
+      <button
+        className="header-menu-button"
+        type="button"
+        aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+        aria-expanded={menuOpen}
+        aria-controls="header-navigation"
+        onClick={() => setMenuOpen(open => !open)}
+      >
+        {menuOpen ? <X size={22} /> : <Menu size={22} />}
+      </button>
+      <nav id="header-navigation" className={`header-nav ${menuOpen ? 'open' : ''}`}>
         {studentArea ? (
           <>
             <Link className={isActive('/') ? 'nav-active' : ''} href="/" onClick={selectNavigation('/')}>Início</Link>

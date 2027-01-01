@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -29,10 +30,10 @@ const benefits = [
 ];
 
 const reasons = [
-  { icon: Target, title: 'Conteúdo prático', detail: 'Aplicação direta na realidade do campo.' },
-  { icon: GraduationCap, title: 'Trilhas de aprendizagem', detail: 'Do básico ao avançado.' },
-  { icon: Sprout, title: 'Tecnologias atuais', detail: 'GPS, drones, IoT, automação e mais.' },
-  { icon: Users, title: 'Instrutores especialistas', detail: 'Profissionais com experiência no agro.' },
+  { icon: Target, title: 'Aprendizagem orientada a desafios', detail: 'Conteúdo organizado para resolver situações reais da propriedade rural.' },
+  { icon: GraduationCap, title: 'Evolução por trilhas', detail: 'Percursos claros do nível iniciante ao avançado.' },
+  { icon: Sprout, title: 'Tecnologia aplicada ao campo', detail: 'GPS, drones, sensores, dados e automação em contexto prático.' },
+  { icon: Laptop, title: 'Você no controle do ritmo', detail: 'Aulas digitais, materiais objetivos e progresso ao seu alcance.' },
 ];
 
 export default async function Home() {
@@ -118,13 +119,22 @@ export default async function Home() {
   return (
     <>
       <Header studentArea={!!user} />
-      <main>
-        <section className="hero">
+      <main className="home-page">
+        <section className="hero home-hero" aria-labelledby="home-hero-title">
+          <Image
+            className="home-hero-image"
+            src="/agro-tech-hero.png"
+            alt="Tecnologia aplicada ao agronegócio"
+            fill
+            priority
+            sizes="100vw"
+          />
+          <div className="home-hero-overlay" aria-hidden="true" />
           <div className="hero-copy">
             <span className="eyebrow">
               <Sprout size={15} /> EDUCAÇÃO • INOVAÇÃO • AGRONEGÓCIO
             </span>
-            <h1>
+            <h1 id="home-hero-title">
               Capacitação em Tecnologia para o <em>Agronegócio</em>
             </h1>
             <p>
@@ -139,22 +149,26 @@ export default async function Home() {
                 Como funciona <BookOpen size={18} />
               </Link>
             </div>
+            <div className="home-hero-proof" aria-label="Destaques da plataforma">
+              <span><b>Conteúdo prático</b><small>Aprenda com exemplos reais</small></span>
+              <span><b>Acesse de qualquer lugar</b><small>Estude no seu ritmo</small></span>
+            </div>
           </div>
         </section>
 
-        <section className="trust-strip" aria-label="Benefícios da plataforma">
+        <section className="trust-strip home-benefits" aria-label="Benefícios da plataforma">
           {benefits.map(({ icon: Icon, title, detail }) => (
-            <span className="trust-item" key={title}>
+            <article className="trust-item" key={title}>
               <Icon size={31} strokeWidth={1.8} />
               <span>
                 <b>{title}</b>
                 <small>{detail}</small>
               </span>
-            </span>
+            </article>
           ))}
         </section>
 
-        <section className="section courses-section" id="trilhas">
+        <section className="section courses-section home-courses" id="trilhas">
           <div className="section-title-row">
             <div>
               <span className="eyebrow">ÁREA DE CURSOS</span>
@@ -171,7 +185,12 @@ export default async function Home() {
                 return (
                   <article className="home-course-card" key={course.id}>
                     <div className={`home-course-cover course-cover-${index + 1}`}>
-                      <img src={getCourseCover(course.title, course.cover_url)} alt="" />
+                      <Image
+                        src={getCourseCover(course.title, course.cover_url)}
+                        alt=""
+                        fill
+                        sizes="(max-width: 700px) 100vw, (max-width: 1000px) 33vw, 20vw"
+                      />
                       <span>{course.category || 'Tecnologia no Agro'}</span>
                     </div>
                     <div className="home-course-body">
@@ -208,7 +227,7 @@ export default async function Home() {
           )}
         </section>
 
-        <section className="stats-section" aria-label="Nossos resultados">
+        <section className="stats-section home-stats" aria-label="Nossos resultados">
           {stats.map(({ icon: Icon, value, label }) => (
             <span className="stat-item" key={label}>
               <Icon size={38} strokeWidth={1.8} />
@@ -220,15 +239,18 @@ export default async function Home() {
           ))}
         </section>
 
-        <section className="why-section" id="sobre">
+        <section className="why-section home-why" id="sobre">
           <div className="why-image">
-            <img src="/agro-tech-hero.png" alt="Tecnologia aplicada ao agronegócio" />
+            <Image
+              src="/agro-tech-hero.png"
+              alt="Tecnologia aplicada ao agronegócio"
+              fill
+              sizes="(max-width: 900px) 100vw, 42vw"
+            />
           </div>
           <div>
-            <span className="eyebrow">POR QUE ESCOLHER</span>
-            <h2>
-              Por que escolher o <em>AgroCapacita?</em>
-            </h2>
+            <span className="eyebrow">DIFERENCIAIS AGROCAPACITA</span>
+            <h2>Conhecimento técnico para gerar resultados no campo</h2>
             <div className="why-grid">
               {reasons.map(({ icon: Icon, title, detail }) => (
                 <article className="why-card" key={title}>
